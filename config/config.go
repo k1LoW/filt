@@ -45,7 +45,7 @@ path = "{{ .history.path }}"
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(configPath(), os.ModeDir|0700); err != nil {
+	if err := os.MkdirAll(configPath(), 0700); err != nil {
 		return err
 	}
 	file, err := os.OpenFile(filepath.Join(configPath(), "config.toml"), os.O_WRONLY|os.O_CREATE, 0600)
