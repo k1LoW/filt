@@ -53,7 +53,7 @@ func (h *History) Append(inputStr string) error {
 	h.data = unique(append([]string{inputStr}, h.data...))
 	if h.save {
 		dir := filepath.Dir(h.path)
-		if err := os.MkdirAll(dir, os.ModeDir|0700); err != nil {
+		if err := os.MkdirAll(dir, 0700); err != nil {
 			return err
 		}
 		f, err := os.OpenFile(h.path, os.O_WRONLY|os.O_APPEND|os.O_CREATE, 0600)
